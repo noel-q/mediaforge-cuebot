@@ -25,9 +25,9 @@ This folder is untracked. Do not commit it; it is working material for the launc
    > "MediaForge is a local-first batch media processing pipeline for repeatable media asset workflows. Includes CueBot, a companion Discord playback bot built on the same media-core."
 
 2. **Capture screenshots** (browser screenshots could not be saved to disk from this session):
-   - Repo homepage with README render: https://github.com/qhedroid/mediaforge-cuebot
-   - Green CI runs: https://github.com/qhedroid/mediaforge-cuebot/actions
-   - Merged PR: https://github.com/qhedroid/mediaforge-cuebot/pull/2
+   - Repo homepage with README render: https://github.com/noel-q/mediaforge-cuebot
+   - Green CI runs: https://github.com/noel-q/mediaforge-cuebot/actions
+   - Merged PR: https://github.com/noel-q/mediaforge-cuebot/pull/2
 
 3. **Optional polish** (nice signals, not blockers):
    - Pin the repo on your GitHub profile alongside TBridge

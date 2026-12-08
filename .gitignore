@@ -7,9 +7,11 @@ dist/
 logs/
 *.log
 storage/cuebot-temp/*
+storage/cuebot-intros/*
 storage/mediaforge-output/*
 storage/metadata/*
 !storage/cuebot-temp/.gitkeep
+!storage/cuebot-intros/.gitkeep
 !storage/mediaforge-output/.gitkeep
 !storage/metadata/.gitkeep
 pnpm-debug.log*
@@ -31,3 +33,8 @@ Thumbs.db
 *AI_NOTES*.md
 *CODEX*.md
 *AGENT*.md
+HANDOFF.md
+
+# Local-only: machine-specific LaunchAgent and AI handover notes
+deployment/launchd/com.noel-q.cuebot.plist
+docs/handovers/

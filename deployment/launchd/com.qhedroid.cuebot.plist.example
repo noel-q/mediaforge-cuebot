@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
   <key>Label</key>
-  <string>com.qhedroid.cuebot</string>
+  <string>com.noel-q.cuebot</string>
 
   <key>WorkingDirectory</key>
   <string>/Users/YOUR_USER/mediaforge-cuebot</string>
@@ -20,6 +20,8 @@
   <dict>
     <key>NODE_ENV</key>
     <string>production</string>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/opt/homebrew/opt/node@22/bin:/usr/local/bin:/usr/bin:/bin</string>
   </dict>
 
   <key>RunAtLoad</key>

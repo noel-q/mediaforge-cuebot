@@ -23,6 +23,32 @@ pnpm --filter @mediaforge/cuebot register
 | `/resume` | Resume playback. |
 | `/skip` | Skip the current track. |
 | `/stop` | Stop playback, clear the queue, disconnect, and clean temp files. |
+| `/intro submit attachment:<file> start_seconds:<n> duration_seconds:<n> member:<user>` | Submit an attachment and choose the exact clip range. Moderators may choose another member. |
+| `/intro submit-url url:<url> start_seconds:<n> duration_seconds:<n> member:<user>` | Submit a permitted URL and choose the exact clip range. Moderators may choose another member. |
+| `/intro submit-soundboard start_seconds:<n> duration_seconds:<n> member:<user>` | Privately list this server's available Discord soundboard sounds, then submit the chosen one for review. Moderators may choose another member. |
+| `/intro my-intros` | List your approved intros and select which one plays when you join. |
+| `/intro delete` | List your own intro submissions and permanently delete one with a button. |
+
+## Moderator Commands
+
+Intro moderation is limited to the guild owner, members with **Manage Server**, and any role added with `/intro settings reviewer_role`.
+
+| Command | Description |
+|---|---|
+| `/intro review status:<state>` | List the newest pending submissions, with Approve and Reject buttons for each one. |
+| `/intro approve member:<user>` | Show pending intros as named buttons. Optionally choose a member to approve and assign in one click. |
+| `/intro reject` | Show pending intros as named Reject buttons. Rejection deletes the stored audio. |
+| `/intro assign member:<user>` | Show the approved intro library and assign one with a button. `asset_id` remains an optional fallback. The same item can be assigned to multiple members. |
+| `/intro remove member:<user>` | Clear a member's active intro assignment; library items are kept. |
+| `/intro settings` | Enable intros, set the per-member cooldown, clip limit, storage limit, and reviewer roles. |
+
+## Voice Intros
+
+Voice intros are **disabled by default**. A moderator turns them on with `/intro settings enabled:true`; submissions are refused until then.
+
+When the first eligible member joins a voice channel, CueBot plays that member's approved intro. If music is playing, the track pauses, the intro plays, and the track resumes from where it stopped. Joins received while an intro is already playing are ignored, not queued. CueBot never moves an active music session to another channel to play an intro.
+
+Intros are capped at 10 seconds, normalised to Opus, and stored under `storage/cuebot-intros/<guild-id>/<member-id>/`. That directory is excluded from git and should be included in host backups. Members cannot activate their own submissions.
 
 ## Search Flow
 

@@ -95,3 +95,41 @@ export interface MusicProvider {
   search(query: SearchQuery): Promise<SearchResult>;
   getTrack(trackId: string): Promise<ProviderTrack | null>;
 }
+
+export type IntroApprovalStatus = "pending" | "approved" | "rejected";
+
+export interface IntroAsset {
+  id: string;
+  guildId: string;
+  memberId: string;
+  submittedByUserId: string;
+  sourceType: MediaSourceType;
+  sourceUri?: string;
+  originalFileName?: string;
+  clipStartMs?: number;
+  filePath: string;
+  durationMs: number;
+  sizeBytes: number;
+  status: IntroApprovalStatus;
+  reviewedByUserId?: string;
+  reviewedAt?: string;
+  rejectionReason?: string;
+  createdAt: string;
+}
+
+export interface GuildIntroSettings {
+  guildId: string;
+  enabled: boolean;
+  reviewerRoleIds: string[];
+  maxDurationMs: number;
+  cooldownMs: number;
+  maxStorageBytes: number;
+  updatedAt: string;
+}
+
+export interface MemberIntroState {
+  guildId: string;
+  memberId: string;
+  activeAssetId?: string;
+  lastPlayedAt?: string;
+}

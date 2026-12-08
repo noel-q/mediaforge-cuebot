@@ -1,7 +1,7 @@
 # LinkedIn Post — MediaForge Launch
 
 Attach: `assets/mediaforge-dryrun-demo.png` (or the GIF converted to video).
-Link: https://github.com/qhedroid/mediaforge-cuebot
+Link: https://github.com/noel-q/mediaforge-cuebot
 
 ---
 
@@ -23,7 +23,7 @@ One deliberate omission: no Docker. It's a local-first CLI, and containerising i
 
 Built with TypeScript, Node 22 and pnpm workspaces. The same media-core package also powers CueBot, a companion Discord playback bot in the monorepo.
 
-Repo: https://github.com/qhedroid/mediaforge-cuebot
+Repo: https://github.com/noel-q/mediaforge-cuebot
 
 #TypeScript #NodeJS #FFmpeg #DevOps #PlatformEngineering #SoftwareEngineering #Portfolio
 
@@ -37,7 +37,7 @@ JSON config in, validated execution plan out. Deterministic stage ordering (prob
 
 Deliberately no Docker. It's a local-first CLI; a container would be a checklist item, not a design decision.
 
-Repo: https://github.com/qhedroid/mediaforge-cuebot
+Repo: https://github.com/noel-q/mediaforge-cuebot
 
 #TypeScript #NodeJS #FFmpeg #SoftwareEngineering
 
