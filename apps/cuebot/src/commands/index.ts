@@ -9,6 +9,7 @@ import { skipCommand } from "./skip.js";
 import { spotifyCommand } from "./spotify.js";
 import { stopCommand } from "./stop.js";
 import { helpCommand } from "./help.js";
+import { introCommand } from "./intro.js";
 import type { CommandModule } from "./command.js";
 
 export const cuebotCommands: CommandModule[] = [
@@ -22,5 +23,6 @@ export const cuebotCommands: CommandModule[] = [
   pauseCommand,
   resumeCommand,
   stopCommand,
-  nowPlayingCommand
+  nowPlayingCommand,
+  introCommand
 ];

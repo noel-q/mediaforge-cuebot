@@ -119,7 +119,14 @@ function getExtensionFromContentType(contentType: string | null): string {
 }
 
 function isDirectMediaUrl(url: URL): boolean {
-  return allowedExtensions.has(getExtensionFromUrl(url));
+  // Discord's official soundboard CDN URLs deliberately have no file
+  // extension. They still return an allowed audio content type, so route them
+  // through the direct downloader rather than asking yt-dlp to resolve them.
+  const isDiscordSoundboardUrl =
+    (url.hostname === "cdn.discordapp.com" || url.hostname === "cdn.discordapp.net") &&
+    url.pathname.startsWith("/soundboard-sounds/");
+
+  return allowedExtensions.has(getExtensionFromUrl(url)) || isDiscordSoundboardUrl;
 }
 
 function validateMediaType(url: URL, contentType: string | null): string {

@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./assets/mediaforge-banner.png" alt="MediaForge — qhedroid" width="100%" />
+  <img src="./assets/mediaforge-banner.png" alt="MediaForge — noel-q" width="100%" />
 </div>
 
 <br>
@@ -215,5 +215,5 @@ Expected PortfolioOps checklist:
 ---
 
 <div align="center">
-  <sub>qhedroid · part of the <a href="https://www.linkedin.com/in/noelquadri2001">Noel Quadri</a> portfolio</sub>
+  <sub>noel-q · part of the <a href="https://www.linkedin.com/in/noelquadri2001">Noel Quadri</a> portfolio</sub>
 </div>

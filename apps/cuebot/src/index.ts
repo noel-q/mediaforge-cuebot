@@ -3,6 +3,8 @@ import { config } from "./config.js";
 import type { CommandModule } from "./commands/command.js";
 import { cuebotCommands } from "./commands/index.js";
 import { handleButtonInteraction } from "./interactions/button-handler.js";
+import { handleSoundboardSelectInteraction } from "./interactions/soundboard-select-handler.js";
+import { voiceIntroWelcomeManager } from "./intros/voice-intro-welcome.js";
 
 const commands = new Collection<string, CommandModule>();
 
@@ -44,6 +46,10 @@ client.once(Events.ClientReady, (readyClient) => {
   console.log(`Loaded slash commands: ${commands.map((command) => command.data.name).join(", ")}`);
 });
 
+client.on(Events.VoiceStateUpdate, (oldState, newState) => {
+  void voiceIntroWelcomeManager.handleVoiceStateUpdate(oldState, newState, client.user?.id);
+});
+
 client.on("interactionCreate", async (interaction) => {
   if (interaction.isButton()) {
     try {
@@ -64,6 +70,18 @@ client.on("interactionCreate", async (interaction) => {
       }
     }
 
+    return;
+  }
+
+  if (interaction.isStringSelectMenu()) {
+    try {
+      await handleSoundboardSelectInteraction(interaction);
+    } catch (error) {
+      console.error(`Error handling select interaction: ${getSafeErrorMessage(error)}`);
+      if (!interaction.replied && !interaction.deferred) {
+        await interaction.reply({ content: "CueBot hit an error handling that selection.", ephemeral: true });
+      }
+    }
     return;
   }
 

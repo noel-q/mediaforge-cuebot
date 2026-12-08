@@ -23,3 +23,14 @@ export type { ResolvedMedia, UrlResolver } from "./url-resolvers/url-resolver.js
 export { InternetArchiveProvider } from "./providers/internet-archive.provider.js";
 export { JamendoProvider } from "./providers/jamendo.provider.js";
 export { LocalLibraryProvider } from "./providers/local-library.provider.js";
+export {
+  IntroPreparationError,
+  IntroPreparationService,
+  prepareIntroFromAttachment,
+  prepareIntroFromUrl
+} from "./intro-preparation.service.js";
+export type {
+  IntroPreparationErrorCode,
+  PrepareIntroOptions,
+  PreparedIntro
+} from "./intro-preparation.service.js";

@@ -51,7 +51,7 @@ If `pnpm` is not found after Corepack, open a new Terminal window and retry.
 
 ```zsh
 cd ~
-git clone https://github.com/qhedroid/mediaforge-cuebot.git
+git clone https://github.com/noel-q/mediaforge-cuebot.git
 cd mediaforge-cuebot
 pnpm install
 pnpm build
@@ -118,13 +118,13 @@ Copy the LaunchAgent template:
 
 ```zsh
 mkdir -p ~/Library/LaunchAgents
-cp deployment/launchd/com.qhedroid.cuebot.plist.example ~/Library/LaunchAgents/com.qhedroid.cuebot.plist
+cp deployment/launchd/com.noel-q.cuebot.plist.example ~/Library/LaunchAgents/com.noel-q.cuebot.plist
 ```
 
 Edit the plist:
 
 ```zsh
-nano ~/Library/LaunchAgents/com.qhedroid.cuebot.plist
+nano ~/Library/LaunchAgents/com.noel-q.cuebot.plist
 ```
 
 Replace `YOUR_USER` with your macOS username.
@@ -146,9 +146,9 @@ If `which pnpm` prints a different path, update the first `ProgramArguments` ent
 Load and start CueBot:
 
 ```zsh
-launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.qhedroid.cuebot.plist
-launchctl enable gui/$(id -u)/com.qhedroid.cuebot
-launchctl kickstart -k gui/$(id -u)/com.qhedroid.cuebot
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.noel-q.cuebot.plist
+launchctl enable gui/$(id -u)/com.noel-q.cuebot
+launchctl kickstart -k gui/$(id -u)/com.noel-q.cuebot
 ```
 
 ## Start, Stop, Restart
@@ -156,25 +156,25 @@ launchctl kickstart -k gui/$(id -u)/com.qhedroid.cuebot
 Status:
 
 ```zsh
-launchctl print gui/$(id -u)/com.qhedroid.cuebot
+launchctl print gui/$(id -u)/com.noel-q.cuebot
 ```
 
 Stop:
 
 ```zsh
-launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.qhedroid.cuebot.plist
+launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.noel-q.cuebot.plist
 ```
 
 Start:
 
 ```zsh
-launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.qhedroid.cuebot.plist
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.noel-q.cuebot.plist
 ```
 
 Restart:
 
 ```zsh
-launchctl kickstart -k gui/$(id -u)/com.qhedroid.cuebot
+launchctl kickstart -k gui/$(id -u)/com.noel-q.cuebot
 ```
 
 ## Logs
@@ -204,6 +204,30 @@ sudo pmset -a disksleep 0
 ```
 
 You can also use macOS System Settings to prevent sleep while plugged in.
+
+## Back Up Voice Intros
+
+Approved voice intros and their per-guild settings are stored locally under:
+
+```text
+~/mediaforge-cuebot/storage/cuebot-intros/
+```
+
+This directory is deliberately excluded from git because it contains uploaded
+audio and Discord member/source metadata. Ensure it is included in the Mac
+mini's normal backup solution (for example, Time Machine), or make a separate
+copy before changing hosts or reinstalling the bot.
+
+For a local backup copy on the Mac mini:
+
+```zsh
+mkdir -p ~/CueBotBackups
+rsync -a ~/mediaforge-cuebot/storage/cuebot-intros/ ~/CueBotBackups/cuebot-intros/
+```
+
+To restore it on a stopped bot, copy the backup contents back into the same
+`storage/cuebot-intros/` directory, then start CueBot. Keep the backup private:
+it may contain member IDs, source URLs, and approved audio files.
 
 ## Troubleshooting
 
@@ -235,7 +259,7 @@ Set `FFMPEG_PATH` and `FFPROBE_PATH` in `.env` if needed.
 Check:
 
 ```zsh
-launchctl print gui/$(id -u)/com.qhedroid.cuebot
+launchctl print gui/$(id -u)/com.noel-q.cuebot
 tail -f ~/mediaforge-cuebot/logs/cuebot.err.log
 ```
 
@@ -247,7 +271,7 @@ Run:
 
 ```zsh
 pnpm --filter @mediaforge/cuebot register
-launchctl kickstart -k gui/$(id -u)/com.qhedroid.cuebot
+launchctl kickstart -k gui/$(id -u)/com.noel-q.cuebot
 ```
 
 ### Permission problems

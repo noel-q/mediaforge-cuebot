@@ -18,6 +18,10 @@ function getYtDlpExecutable(): string {
   return process.env.YTDLP_PATH ?? "yt-dlp";
 }
 
+function isYouTubeHost(hostname: string): boolean {
+  return hostname === "youtube.com" || hostname.endsWith(".youtube.com") || hostname === "youtu.be";
+}
+
 interface YtDlpMetadataJson {
   title?: string;
   duration?: number;
@@ -195,8 +199,16 @@ export async function downloadViaYtDlp(
 
   console.log(`yt-dlp download started: host=${hostname}`);
 
+  const youtubeClientArgs = isYouTubeHost(hostname)
+    // YouTube's current default android_vr stream frequently rejects a normal
+    // yt-dlp download with HTTP 403 unless a PO token is supplied. The official
+    // embedded player client avoids that requirement for embeddable videos.
+    ? ["--extractor-args", "youtube:player_client=web_embedded"]
+    : [];
+
   await runYtDlpProcess(getYtDlpExecutable(), [
     "--no-playlist",
+    ...youtubeClientArgs,
     "--extract-audio",
     "--audio-format", "mp3",
     "--audio-quality", "5",

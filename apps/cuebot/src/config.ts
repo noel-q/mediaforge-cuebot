@@ -63,6 +63,10 @@ function optionalEnv(name: string): string | undefined {
   return process.env[name]?.trim() || undefined;
 }
 
+function firstExistingPath(candidates: string[]): string | undefined {
+  return candidates.find((candidate) => existsSync(candidate));
+}
+
 function prependDirectoryToPath(filePath: string | undefined): void {
   if (!filePath) {
     return;
@@ -80,8 +84,20 @@ function prependDirectoryToPath(filePath: string | undefined): void {
 
 const ffmpegPath = optionalEnv("FFMPEG_PATH");
 const ffprobePath = optionalEnv("FFPROBE_PATH");
+// launchd does not inherit the interactive Homebrew PATH on macOS. Resolve the
+// normal Homebrew locations explicitly so YouTube search and URL playback keep
+// working after a reboot or when CueBot is launched as a service.
+const ytDlpPath = optionalEnv("YTDLP_PATH") ?? firstExistingPath([
+  "/opt/homebrew/bin/yt-dlp",
+  "/usr/local/bin/yt-dlp"
+]);
 
 prependDirectoryToPath(ffmpegPath);
+prependDirectoryToPath(ytDlpPath);
+
+if (ytDlpPath) {
+  process.env.YTDLP_PATH = ytDlpPath;
+}
 
 export const config: CueBotConfig = {
   discordToken: requireEnv("DISCORD_TOKEN"),
